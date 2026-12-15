@@ -61,7 +61,7 @@ caption{caption-side:bottom;padding:10px;color:#5b7488;font-size:12px;text-align
 .fab{position:fixed;top:14px;left:14px;z-index:60;background:#0e5a8a;color:#fff;border:0;border-radius:10px;padding:9px 13px;font-size:16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .fab-right{left:auto;right:14px;font-size:14px}
 #sbTrigger{position:fixed;left:0;top:0;width:14px;height:100vh;z-index:39}
-body.sb-auto .sidebar{position:fixed;left:0;top:0;transform:translateX(-105%);box-shadow:4px 0 18px rgba(0,0,0,.30)}
+body.sb-auto .sidebar{position:fixed;left:0;top:56px;transform:translateX(-105%);box-shadow:4px 0 18px rgba(0,0,0,.30)}
 body.sb-auto .sidebar.open{transform:translateX(0)}
 body.sb-auto main{padding-left:64px}
 .side-tools{display:flex;flex-direction:column;gap:10px;margin:16px 6px;font-size:13px}
@@ -123,7 +123,7 @@ body.sb-auto.sb-open main{margin-left:240px}
       <select id="selTheme"><option value="light">Terang</option><option value="dark">Gelap</option></select>
     </label>
   </div>
-  <div class="side-foot">Versi 1.3.2<br>Dibuat oleh Ahmad Sabikun, S.T</div>
+  <div class="side-foot">Versi 1.3.3<br>Dibuat oleh Ahmad Sabikun, S.T</div>
 </aside>
 <main>
 <section class="view active" id="view-input">
@@ -189,7 +189,7 @@ body.sb-auto.sb-open main{margin-left:240px}
 <section class="view" id="view-tentang">
   <h2>Tentang Aplikasi</h2>
   <div class="card">
-    <p><b>Marine Monitoring</b> versi 1.3.2 — aplikasi joint database Marine (loadport Sandai) dan Witness (disport BAP/WHW) menjadi satu database dengan dashboard.</p>
+    <p><b>Marine Monitoring</b> versi 1.3.3 — aplikasi joint database Marine (loadport Sandai) dan Witness (disport BAP/WHW) menjadi satu database dengan dashboard.</p>
     <p>Cara joint: VOY + BARGE + DESTINATION/BUYER. Nama barge dinormalisasi (awalan BG., spasi, angka Romawi I/II/III, dan ejaan MEGA/MEGAH), sehingga “BG. SAPPHIRE I” cocok dengan “SAPPHIRE 1”. Baris Witness non-Sandai (UPAS/AIR UPAS) dilewati. Nilai On Barges di atas 20.000 MT dianggap anomali dan tidak dihitung ke tonnase.</p>
     <p>Durasi dihitung dari waktu di kedua file: waiting, loading, cycle loadport, sailing ke disport, durasi bongkar, dan total cycle.</p>
     <p>Dibuat oleh <b>Ahmad Sabikun, S.T</b>.</p>
@@ -381,7 +381,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 <script>'use strict';
-const VERSION='1.3.2';
+const VERSION='1.3.3';
 const $=id=>document.getElementById(id);
 const BULAN=['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 let state={rows:[],witnessOnly:[],meta:null,filter:{bulan:'all',dest:'all',status:'all',q:''}};
@@ -741,7 +741,7 @@ try{$('fTarget').value=localStorage.getItem('marineTargetBulanan')||'';}catch(e)
 $('fTarget').onchange=()=>{try{localStorage.setItem('marineTargetBulanan',$('fTarget').value);}catch(e){}renderDashboard();};
 buildFilters();renderSummary();renderDashboard();
 
-// ===== v1.3.2: sidebar auto-hide + tema terang/gelap =====
+// ===== v1.3.3: sidebar auto-hide + tema terang/gelap =====
 (function(){
   const sb=document.querySelector('.sidebar');
   const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},
