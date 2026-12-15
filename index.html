@@ -55,8 +55,36 @@ caption{caption-side:bottom;padding:10px;color:#5b7488;font-size:12px;text-align
 .up-bad{color:#d64545;font-weight:700}
 .warn{border-left:6px solid #e69628}
 .warn-list{margin:0;padding-left:20px;line-height:1.7}
+
+/* v1.3.0 sidebar auto-hide + tema terang/gelap */
+.sidebar{transition:transform .25s ease,width .25s ease;z-index:40}
+.fab{position:fixed;top:14px;left:14px;z-index:60;background:#0e5a8a;color:#fff;border:0;border-radius:10px;padding:9px 13px;font-size:16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.fab-right{left:auto;right:14px;font-size:14px}
+#sbTrigger{position:fixed;left:0;top:0;width:14px;height:100vh;z-index:39}
+body.sb-auto .sidebar{position:fixed;left:0;top:0;transform:translateX(-105%);box-shadow:4px 0 18px rgba(0,0,0,.30)}
+body.sb-auto .sidebar.open{transform:translateX(0)}
+body.sb-auto main{padding-left:64px}
+.side-tools{display:flex;flex-direction:column;gap:10px;margin:16px 6px;font-size:13px}
+.side-tools select{margin-left:6px;padding:5px 7px;border-radius:7px;border:0}
+body.dark{background:#0f172a;color:#e2e8f0}
+body.dark .card,body.dark .kpi,body.dark .table-wrap{background:#1e293b;color:#e2e8f0;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+body.dark .muted,body.dark .kpi-label,body.dark .kpi-sub,body.dark .legend,body.dark .bar-note,body.dark caption{color:#94a3b8}
+body.dark .tbl th{background:#0f172a;color:#bae6fd}
+body.dark .tbl th,body.dark .tbl td{border-bottom-color:#334155}
+body.dark .bar-track{background:#334155}
+body.dark .upload{background:#0f172a;border-color:#475569}
+body.dark .fname{color:#7dd3fc}
+body.dark .filters select,body.dark .filters input{background:#1e293b;color:#e2e8f0;border-color:#475569}
+body.dark .alert{background:#172554;border-color:#1d4ed8;color:#dbeafe}
+body.dark .alert.ok{background:#052e16;border-color:#166534;color:#bbf7d0}
+body.dark .alert.err{background:#450a0a;border-color:#991b1b;color:#fecaca}
+body.dark .kv td:first-child{color:#94a3b8}
+@media print{body{background:#fff;color:#16324a}.card,.kpi{background:#fff;color:#16324a}}
 </style></head>
-<body><div class="layout">
+<body><button id="btnSidebar" class="fab no-print" title="Tampil/sembunyi sidebar">☰</button>
+<button id="btnTheme" class="fab fab-right no-print" title="Mode terang/gelap">🌙 Gelap</button>
+<div id="sbTrigger" class="no-print"></div>
+<div class="layout">
 <aside class="sidebar">
   <h1>Marine Monitoring</h1>
   <p class="sub">Database Joint Marine &amp; Witness<br>PT. Cita Mineral Investindo — Site Sandai</p>
@@ -69,7 +97,13 @@ caption{caption-side:bottom;padding:10px;color:#5b7488;font-size:12px;text-align
     <button data-view="rekonsiliasi">Rekonsiliasi</button>
     <button data-view="tentang">Tentang Aplikasi</button>
   </nav>
-  <div class="side-foot">Versi 1.2.1<br>Dibuat oleh Ahmad Sabikun, S.T</div>
+  <div class="side-tools">
+    <label><input type="checkbox" id="chkAutoHide"> Sidebar auto-hide</label>
+    <label>Tema
+      <select id="selTheme"><option value="light">Terang</option><option value="dark">Gelap</option></select>
+    </label>
+  </div>
+  <div class="side-foot">Versi 1.3.0<br>Dibuat oleh Ahmad Sabikun, S.T</div>
 </aside>
 <main>
 <section class="view active" id="view-input">
@@ -135,7 +169,7 @@ caption{caption-side:bottom;padding:10px;color:#5b7488;font-size:12px;text-align
 <section class="view" id="view-tentang">
   <h2>Tentang Aplikasi</h2>
   <div class="card">
-    <p><b>Marine Monitoring</b> versi 1.2.1 — aplikasi joint database Marine (loadport Sandai) dan Witness (disport BAP/WHW) menjadi satu database dengan dashboard.</p>
+    <p><b>Marine Monitoring</b> versi 1.3.0 — aplikasi joint database Marine (loadport Sandai) dan Witness (disport BAP/WHW) menjadi satu database dengan dashboard.</p>
     <p>Cara joint: VOY + BARGE + DESTINATION/BUYER. Nama barge dinormalisasi (awalan BG., spasi, angka Romawi I/II/III, dan ejaan MEGA/MEGAH), sehingga “BG. SAPPHIRE I” cocok dengan “SAPPHIRE 1”. Baris Witness non-Sandai (UPAS/AIR UPAS) dilewati. Nilai On Barges di atas 20.000 MT dianggap anomali dan tidak dihitung ke tonnase.</p>
     <p>Durasi dihitung dari waktu di kedua file: waiting, loading, cycle loadport, sailing ke disport, durasi bongkar, dan total cycle.</p>
     <p>Dibuat oleh <b>Ahmad Sabikun, S.T</b>.</p>
@@ -327,7 +361,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 <script>'use strict';
-const VERSION='1.2.1';
+const VERSION='1.3.0';
 const $=id=>document.getElementById(id);
 const BULAN=['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 let state={rows:[],witnessOnly:[],meta:null,filter:{bulan:'all',dest:'all',status:'all',q:''}};
@@ -686,5 +720,37 @@ $('fPosQ').oninput=renderPosisi;
 try{$('fTarget').value=localStorage.getItem('marineTargetBulanan')||'';}catch(e){}
 $('fTarget').onchange=()=>{try{localStorage.setItem('marineTargetBulanan',$('fTarget').value);}catch(e){}renderDashboard();};
 buildFilters();renderSummary();renderDashboard();
+
+// ===== v1.3.0: sidebar auto-hide + tema terang/gelap =====
+(function(){
+  const sb=document.querySelector('.sidebar');
+  const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},
+               set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+  function applyTheme(t){
+    document.body.classList.toggle('dark',t==='dark');
+    $('selTheme').value=t;
+    $('btnTheme').textContent=t==='dark'?'☀️ Terang':'🌙 Gelap';
+    store.set('marineTheme',t);
+  }
+  function applyAutoHide(on){
+    document.body.classList.toggle('sb-auto',on);
+    $('chkAutoHide').checked=on;
+    if(!on)sb.classList.remove('open');
+    store.set('marineSidebarAutoHide',on?'1':'0');
+  }
+  $('btnTheme').onclick=()=>applyTheme(document.body.classList.contains('dark')?'light':'dark');
+  $('selTheme').onchange=()=>applyTheme($('selTheme').value);
+  $('chkAutoHide').onchange=()=>applyAutoHide($('chkAutoHide').checked);
+  $('btnSidebar').onclick=()=>{
+    if(document.body.classList.contains('sb-auto'))sb.classList.toggle('open');
+    else applyAutoHide(true),sb.classList.add('open');
+  };
+  $('sbTrigger').onmouseenter=()=>{if(document.body.classList.contains('sb-auto'))sb.classList.add('open');};
+  sb.onmouseleave=()=>{if(document.body.classList.contains('sb-auto'))sb.classList.remove('open');};
+  sb.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{
+    if(document.body.classList.contains('sb-auto'))sb.classList.remove('open');}));
+  applyTheme(store.get('marineTheme')==='dark'?'dark':'light');
+  applyAutoHide(store.get('marineSidebarAutoHide')==='1');
+})();
 </script>
 </body></html>
