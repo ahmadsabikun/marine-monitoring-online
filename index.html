@@ -123,7 +123,7 @@ body.sb-auto.sb-open main{margin-left:240px}
       <select id="selTheme"><option value="light">Terang</option><option value="dark">Gelap</option></select>
     </label>
   </div>
-  <div class="side-foot">Versi 1.3.3<br>Dibuat oleh Ahmad Sabikun, S.T</div>
+  <div class="side-foot">Versi 1.4.0<br>Dibuat oleh Ahmad Sabikun, S.T</div>
 </aside>
 <main>
 <section class="view active" id="view-input">
@@ -189,7 +189,7 @@ body.sb-auto.sb-open main{margin-left:240px}
 <section class="view" id="view-tentang">
   <h2>Tentang Aplikasi</h2>
   <div class="card">
-    <p><b>Marine Monitoring</b> versi 1.3.3 — aplikasi joint database Marine (loadport Sandai) dan Witness (disport BAP/WHW) menjadi satu database dengan dashboard.</p>
+    <p><b>Marine Monitoring</b> versi 1.4.0 — aplikasi joint database Marine (loadport Sandai) dan Witness (disport BAP/WHW) menjadi satu database dengan dashboard.</p>
     <p>Cara joint: VOY + BARGE + DESTINATION/BUYER. Nama barge dinormalisasi (awalan BG., spasi, angka Romawi I/II/III, dan ejaan MEGA/MEGAH), sehingga “BG. SAPPHIRE I” cocok dengan “SAPPHIRE 1”. Baris Witness non-Sandai (UPAS/AIR UPAS) dilewati. Nilai On Barges di atas 20.000 MT dianggap anomali dan tidak dihitung ke tonnase.</p>
     <p>Durasi dihitung dari waktu di kedua file: waiting, loading, cycle loadport, sailing ke disport, durasi bongkar, dan total cycle.</p>
     <p>Dibuat oleh <b>Ahmad Sabikun, S.T</b>.</p>
@@ -381,7 +381,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 <script>'use strict';
-const VERSION='1.3.3';
+const VERSION='1.4.0';
 const $=id=>document.getElementById(id);
 const BULAN=['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 let state={rows:[],witnessOnly:[],meta:null,filter:{bulan:'all',dest:'all',status:'all',q:''}};
@@ -675,6 +675,12 @@ function execSummary(rows){
   <p class="exec-text">${BULAN[lastMo]} berjalan <b>${fmt(ton)} MT</b> dari <b>${fmt(cur.length)} ritase</b>, rata-rata <b>${fmt(perDay)} MT/hari kalender</b>${elapsed?` (data s.d. ${elapsed} ${BULAN[lastMo]})`:''}${prev.length?` (${prevPerDay&&perDay<prevPerDay?'turun':'naik'} dibanding ${BULAN[prevMo]} ${fmt(prevPerDay)} MT/hari)`:''}. Proyeksi akhir bulan <b>${fmt(proj)} MT</b>. Ter-joint <b>${fmt(joined)}/${fmt(rows.length)} (${fmt(rows.length?joined/rows.length*100:null,1)}%)</b>. Kendala terbanyak <b>${topK?esc(topK[0])+' ('+fmt(topK[1])+'x)':'-'}</b>.</p>`;
   if(target)h+=`<div class="bar-row"><span class="bar-label">Target ${fmt(target)} MT</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,targetPct)}%;background:${targetColor}"></div></div><span class="bar-val">${fmt(targetPct,1)}% tercapai</span></div>`;
   else h+='<p class="muted">Isi Target Bulanan (MT) di filter atas untuk melihat persen pencapaian target.</p>';
+  const goal=target||(prev.length?sum(prev,'onBarges'):null);
+  const sisaHari=elapsed?daysInMonth-elapsed:null;
+  if(goal&&sisaHari>0){
+    const sisaTon=goal-ton,perlu=sisaTon/sisaHari;
+    h+=`<p class="exec-text">Kebutuhan harian sisa bulan: untuk ${target?'mencapai target':'menyamai total '+BULAN[prevMo]} <b>${fmt(goal)} MT</b>, sisa <b>${fmt(Math.max(0,sisaTon))} MT</b> dalam <b>${sisaHari} hari</b> (${fmt(goal)} − ${fmt(ton)} = ${fmt(sisaTon)} MT ÷ ${sisaHari} hari), jadi perlu rata-rata <b>${fmt(Math.max(0,perlu))} MT/hari</b>${perDay?` (${perlu>perDay?'di atas':'di bawah'} laju sekarang ${fmt(perDay)} MT/hari)`:''}.</p>`;
+  }
   if(prev.length){
     const row=(label,f,dec,unit,lower)=>`<tr><td>${label}</td><td>${fmt(avg(cur,f),dec)} ${unit}</td><td>${fmt(avg(prev,f),dec)} ${unit}</td><td>${arrow(avg(cur,f),avg(prev,f),lower)}</td></tr>`;
     h+=`<table class="tbl mini"><thead><tr><th>Indikator (rata-rata)</th><th>${BULAN[lastMo]}</th><th>${BULAN[prevMo]}</th><th>Perubahan</th></tr></thead><tbody>
@@ -741,7 +747,7 @@ try{$('fTarget').value=localStorage.getItem('marineTargetBulanan')||'';}catch(e)
 $('fTarget').onchange=()=>{try{localStorage.setItem('marineTargetBulanan',$('fTarget').value);}catch(e){}renderDashboard();};
 buildFilters();renderSummary();renderDashboard();
 
-// ===== v1.3.3: sidebar auto-hide + tema terang/gelap =====
+// ===== v1.4.0: sidebar auto-hide + tema terang/gelap =====
 (function(){
   const sb=document.querySelector('.sidebar');
   const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},
